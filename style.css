@@ -1,0 +1,366 @@
+/* ============================= */
+/* GLOBAL STYLES */
+/* ============================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #FFFAFA, #FFB6C1);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+section {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+section.active {
+    display: flex;
+}
+
+h1, h2 {
+    color: #DC143C;
+}
+
+/* ============================= */
+/* ENVELOPE */
+/* ============================= */
+
+.envelope {
+    width: 220px;
+    height: 140px;
+    background: #DC143C;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 70px solid #FFB6C1;
+    top: -70px;
+    transition: 1s;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    font-size: 45px;
+    margin-top: 40px;
+}
+
+/* ============================= */
+/* NAME SECTION (BIGGER) */
+/* ============================= */
+
+#nameSection h1 {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+#nameInput {
+    width: 80%;
+    max-width: 400px;
+    padding: 18px 20px;
+    font-size: 20px;
+    border-radius: 15px;
+    border: 2px solid #DC143C;
+    outline: none;
+    text-align: center;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+#nameInput:focus {
+    box-shadow: 0 0 15px rgba(220,20,60,0.4);
+}
+
+/* ============================= */
+/* BUTTONS (BIGGER) */
+/* ============================= */
+
+button {
+    padding: 16px 35px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #DC143C;
+    color: white;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(220,20,60,0.6);
+}
+
+.no {
+    background: white;
+    color: #DC143C;
+    border: 2px solid #DC143C;
+}
+
+/* ============================= */
+/* RING ANIMATION */
+/* ============================= */
+
+.ring {
+    font-size: 70px;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+}
+
+/* ============================= */
+/* SONGS SECTION */
+/* ============================= */
+
+#songsSection {
+    background: #121212;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.songs-title {
+    color: #FF4D6D;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.song-table {
+    width: 100%;
+    max-width: 900px;
+}
+
+.song-row {
+    display: grid;
+    grid-template-columns: 40px 3fr 2fr 80px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.song-row:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.song-row.active {
+    background: rgba(255,255,255,0.15);
+}
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.song-info img {
+    width: 45px;
+    height: 45px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.song-name {
+    margin: 0;
+    font-weight: bold;
+}
+
+.song-info span {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.time {
+    text-align: right;
+}
+
+/* ============================= */
+/* PLAY OVERLAY */
+/* ============================= */
+
+.cover {
+    position: relative;
+    width: 45px;
+    height: 45px;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.play-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    color: white;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.cover:hover .play-overlay {
+    opacity: 1;
+}
+
+/* ============================= */
+/* CENTERED MUSIC PLAYER */
+/* ============================= */
+
+.music-player {
+    margin: 40px auto;
+    width: 90%;
+    max-width: 500px;
+    background: #181818;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.music-player img {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.player-info {
+    text-align: center;
+}
+
+#player-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+#player-artist {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.progress-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#progress {
+    flex: 1;
+}
+
+#playPause {
+    font-size: 22px;
+    background: #DC143C;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    color: white;
+}
+
+#volume {
+    width: 100%;
+}
+
+/* ============================= */
+/* MOBILE RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    #nameSection h1 {
+        font-size: 30px;
+    }
+
+    #nameInput {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    button {
+        width: 80%;
+        font-size: 18px;
+    }
+
+    .song-row {
+        grid-template-columns: 30px 1fr 60px;
+    }
+
+    .hide-mobile {
+        display: none;
+    }
+
+    .music-player img {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.play-overlay img {
+    width: 30px;   /* adjust size */
+    height: 30px;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+        justify-content: center;
+        align-items: center;
+}
+.cover {
+    position: relative; /* needed for overlay positioning */
+}
+
+#playPause {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background: #DC143C;
+    color: white;
+    font-size: 22px;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+}

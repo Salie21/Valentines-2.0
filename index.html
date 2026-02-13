@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background Hearts -->
+<div class="hearts"></div>
+
+<!-- Confetti -->
+<canvas id="confetti"></canvas>
+
+<!-- Audio -->
+<audio id="typingSong" src="songs/WHERE_IS_MY_HUSBAND.mp3"></audio>
+<audio id="songPlayer"></audio>
+
+<div class="container">
+
+    <!-- Envelope Section -->
+    <section id="envelopeSection" class="active">
+        <div class="envelope" onclick="openEnvelope()">
+            <div class="flap"></div>
+            <div class="letter">💌</div>
+        </div>
+        <p>Tap to open...</p>
+    </section>
+
+    <!-- Name Section -->
+    <section id="nameSection">
+        <h1>Enter your name 💕</h1>
+        <input type="text" id="nameInput" placeholder="Your name ❤️">
+        <button onclick="goToValentine()">Continue</button>
+    </section>
+
+    <!-- Valentine Question -->
+    <section id="valentineSection">
+        <h1 id="personalMessage"></h1>
+        <h2>Will you be my Valentine? 💖</h2>
+        <div class="buttons">
+            <button class="yes" onclick="sayYes()">Yes 💕</button>
+            <button class="no" id="noBtn">No 😢</button>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section id="finalSection">
+        <div class="ring">💍</div>
+        <h2>Best decision ever 😭💖</h2>
+        <button onclick="showSongs()">Play Our Songs 🎶</button>
+    </section>
+
+    <!-- Songs Section -->
+    <section id="songsSection">
+        <h2 class="songs-title">Top Picks 🎵</h2>
+
+        <div class="song-table">
+
+            <div class="song-row" data-src="songs/Dave.mp3" data-cover="cover/Raindance.png">
+                <div>1</div>
+                <div class="song-info">
+                    <div class="cover">
+                        <img src="cover/Raindance.png">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div>
+                        <p class="song-name">Raindance (feat. Tems)</p>
+                        <span>Dave</span>
+                    </div>
+                </div>
+                <div class="hide-mobile">The Boy Who Played The Harp</div>
+                <div class="time">3:45</div>
+            </div>
+
+            <div class="song-row" data-src="songs/Man_I_Need.mp3" data-cover="cover/Man I Need.png">
+                <div>2</div>
+                <div class="song-info">
+                    <div class="cover">
+                        <img src="cover/Man I Need.png">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div>
+                        <p class="song-name">Man I Need</p>
+                        <span>Olivia Dean</span>
+                    </div>
+                </div>
+                <div class="hide-mobile">Man I Need</div>
+                <div class="time">3:12</div>
+            </div>
+
+            <div class="song-row" data-src="songs/Olivia_Dean.(128k).mp3" data-cover="cover/so easy to fall in love.png">
+                <div>3</div>
+                <div class="song-info">
+                    <div class="cover">
+                        <img src="cover/so easy to fall in love.png">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div>
+                        <p class="song-name">So Easy (To Fall In Love)</p>
+                        <span>RAYE</span>
+                    </div>
+                </div>
+                <div class="hide-mobile">The Art of Loving</div>
+                <div class="time">2:58</div>
+            </div>
+
+            <div class="song-row" data-src="songs/RAYE.mp3" data-cover="cover/WHERE IS MY HUSBAND.png">
+                <div>4</div>
+                <div class="song-info">
+                    <div class="cover">
+                        <img src="cover/WHERE IS MY HUSBAND.png">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div>
+                        <p class="song-name">WHERE IS MY HUSBAND?</p>
+                        <span>RAYE</span>
+                    </div>
+                </div>
+                <div class="hide-mobile">WHERE IS MY HUSBAND?</div>
+                <div class="time">3:20</div>
+            </div>
+
+            <div class="song-row" data-src="songs/Snoh_Aalegra.mp3" data-cover="cover/Be my summer.png
+            ">
+                <div>5</div>
+                <div class="song-info">
+                    <div class="cover">
+                        <img src="cover/Be my summer.png">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div>
+                        <p class="song-name">Be My Summer</p>
+                        <span>Snoh Aalegra</span>
+                    </div>
+                </div>
+                <div class="hide-mobile">Single</div>
+                <div class="time">3:54</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Bottom Player -->
+    <div class="music-player">
+        <img id="player-cover" src="" />
+        <div class="player-info">
+            <p id="player-title">Select a song</p>
+            <span id="player-artist"></span>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress" value="0">
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <button id="playPause">▶</button>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+
+        <audio id="audio"></audio>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
